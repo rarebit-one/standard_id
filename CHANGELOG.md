@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.67.0] - 2026-12-09
+
 ### Changed
 
 - **The request-time audience → profile binding now refuses an inactive profile.**
