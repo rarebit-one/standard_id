@@ -149,10 +149,13 @@ module StandardId
           end
           return nil if matches.empty?
 
-          # Prefer a profile that reports itself as active? when that predicate
-          # is available; otherwise fall back to the first match.
+          # Prefer a profile that reports itself as active?, then one with no
+          # active? predicate (which `active_profile?` counts as active), and
+          # only then the first match. Without the middle step an inactive
+          # match listed before a predicate-less one would win, and the
+          # request-time binding would refuse an account `resolve!` accepts.
           active = matches.find { |p| p.respond_to?(:active?) && p.active? }
-          active || matches.first
+          active || matches.find { |p| !p.respond_to?(:active?) } || matches.first
         end
 
         # Strict default lookup — counterpart to `default_lookup` for mint.

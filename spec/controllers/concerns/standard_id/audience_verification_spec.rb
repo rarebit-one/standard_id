@@ -294,6 +294,14 @@ RSpec.describe StandardId::AudienceVerification do
             expect(error.actual_profile_type).to eq("StrangerProfile")
           end
       end
+
+      it "accepts a match without active? when an inactive match is listed first" do
+        inactive = build_profile("PlatformProfile", active: false)
+        no_predicate = double("Profile", profileable_type: "DeviceUserProfile")
+        stub_session_and_account(profiles: [inactive, no_predicate])
+
+        expect { controller.verify_audience! }.not_to raise_error
+      end
     end
 
     context "when audience_profile_resolver is configured" do

@@ -112,6 +112,13 @@ RSpec.describe StandardId::Oauth::AudienceProfileResolver do
       expect(described_class.call(account: account, audience: "admin_kit")).to eq(profile_without_active)
     end
 
+    it "prefers a match without active? over an inactive one listed first" do
+      inactive = profile("PlatformProfile", active: false)
+      no_predicate = double("Profile", profileable_type: "DeviceUserProfile")
+      allow(account).to receive(:profiles).and_return([inactive, no_predicate])
+      expect(described_class.call(account: account, audience: "harness")).to eq(no_predicate)
+    end
+
     context "when audience_profile_resolver is configured" do
       it "delegates to the custom resolver" do
         custom = double("Profile")

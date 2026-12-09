@@ -29,6 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `oauth.audience_profile_resolver`** (`NoBoundProfileError`, `invalid_grant`), as they already
   refused nil. The request-time check refuses it too. Choosing the profile stays the host's
   responsibility; a profile without an `active?` method still counts as active.
+- **`AudienceProfileResolver.call` prefers a matching profile without `active?` over an inactive
+  one.** The built-in lookup used to fall back to the first match when no profile reported
+  `active?` true, so an inactive match listed before a predicate-less one won and the request
+  check refused an account that minting accepts. It now tries an `active?` profile, then a
+  predicate-less one, then the first match.
 
 ### Added
 
